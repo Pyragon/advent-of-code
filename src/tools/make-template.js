@@ -1,7 +1,9 @@
 const fs = require('fs');
 
-let args = process.argv.slice(2).map(Number);
-createTemplate(args[0], args[1]);
+if (require.main === module) {
+    let args = process.argv.slice(2).map(Number);
+    createTemplate(args[0], args[1]);
+}
 
 function createTemplate(year, day) {
     const template = fs.readFileSync('./src/tools/template.js', 'utf8');
