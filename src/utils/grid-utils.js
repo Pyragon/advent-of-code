@@ -32,4 +32,14 @@ function walkGrid(grid, startY, startX, callback) {
     }
 }
 
-module.exports = { parseGrid, showGrid, walkGrid };
+function walkGridRow(grid, y, startX, callback) {
+    if(typeof startX === 'function') {
+        callback = startX;
+        startX = 0;
+    }
+    for(let x = startX; x < grid[y].length; x++) {
+        callback(x, grid[y][x]);
+    }
+}
+
+module.exports = { parseGrid, showGrid, walkGrid, walkGridRow };
