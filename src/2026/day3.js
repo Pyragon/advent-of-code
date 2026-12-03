@@ -1,17 +1,17 @@
-const { parseGrid, walkGrid } = require('../utils/grid-utils');
+const { parseGrid, walkGrid, walkGridRow } = require('../utils/grid-utils');
 
 function part1(contents, split) {
     let grid = parseGrid(split);
     let squares = 0;
-    walkGrid(grid, (y, x) => {
-        if(grid[y][x] == '#') {
-            for(let j = x+1; j < grid[0].length; j++) {
-                if(grid[y][j] == '#') {
+    walkGrid(grid, (y, x, value) => {
+        if(value == '#') {
+            walkGridRow(grid, y, x+1, (j, value) => {
+                if(value == '#') {
                     let distance = j-x;
-                    if(y+distance >= grid.length) continue;
+                    if(y+distance >= grid.length) return;
                     if(grid[y+distance][x] == '#' && grid[y+distance][j] == '#') squares++;
                 }
-            }
+            });
         }
     });
     console.log('Answer to Part 1:', squares);
@@ -20,10 +20,10 @@ function part1(contents, split) {
 function part2(contents, split) {
     let grid = parseGrid(split);
     let squares = 0;
-    walkGrid(grid, (y, x) => {
-        if(grid[y][x] == '#') {
-            walkGrid(grid, y, x+1, (j, k) => {
-                if(grid[j][k] == '#') {
+    walkGrid(grid, (y, x, value) => {
+        if(value == '#') {
+            walkGrid(grid, y, x+1, (j, k, value) => {
+                if(value == '#') {
                     let xDistance = k-x;
                     let yDistance = j-y;
                     if(j+xDistance >= grid.length || x-yDistance < 0) return;
