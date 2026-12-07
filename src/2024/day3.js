@@ -4,8 +4,6 @@ function part1(contents, split) {
     for (let i = 0; i < contents.length; i++) {
         let char = contents[i];
         if (char != 'm') continue;
-        let mul = contents.slice(i, i + 3);
-        if (mul != 'mul') continue;
         let regex = /^mul\((\d+),(\d+)\)/;
         let match = contents.slice(i).match(regex);
         if (match) {
@@ -41,8 +39,6 @@ function part2(contents, split) {
             }
         }
         if (disabled) continue;
-        let mul = contents.slice(i, i + 3);
-        if (mul != 'mul') continue;
         let regex = /^mul\((\d+),(\d+)\)/;
         let match = contents.slice(i).match(regex);
         if (match) {
