@@ -7,7 +7,7 @@ function part1(contents, split) {
         }
         grid.push(row);
     }
-    printGrid(grid);
+    // printGrid(grid);
     let dir = [
         [0, -1],
         [1, 0],
@@ -59,7 +59,7 @@ function part2(contents, split) {
         }
         grid.push(row);
     }
-    printGrid(grid);
+    // printGrid(grid);
     let result = 0;
     for (let y = 0; y < grid.length; y++) {
         for (let x = 0; x < grid[y].length; x++) {
