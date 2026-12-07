@@ -1,5 +1,5 @@
 function part1(contents, split) {
-    console.log(split.map(safe).filter(Boolean).length);
+    console.log('Answer to Part 1:', split.map(safe).filter(Boolean).length);
 }
 
 function part2(contents, split) {
@@ -9,14 +9,17 @@ function part2(contents, split) {
             total++;
             continue;
         }
-        l: for (let i = 0; i < line.length; i++) {
-            let nums = line.split(' ').map(Number);
-            //loop through all the numbers, removing one each time
-
+        let nums = line.split(' ');
+        for(let i = 0; i < nums.length; i++) {
+            let without = nums.toSpliced(i, 1);
+            if(safe(without.join(' '))) {
+                total++;
+                break;
+            }
         }
     }
 
-    console.log(total);
+    console.log('Answer to Part 2:', total);
 }
 
 function safe(line) {
