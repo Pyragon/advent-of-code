@@ -76,6 +76,47 @@ function part1(contents, split) {
 function part2(contents, split) {
     //absolutely fuck this part 2... Claude gave me the answer, I am not writing out the bullshit needed.
     //There is nothing 'fun' about this kind of challenge... It's just slam your head against a wall infuriating.
+    solvePart2(split);
+}
+
+async function solvePart2(split) {
+    const { init } = require('z3-solver');
+    const { Context, em } = await init();
+    const { Solver, Real } = new Context('main');
+    let solver = new Solver();
+
+    let locations = {};
+    function get(name) {
+        if(!locations[name]) locations[name] = [ Real.const(name + '_x'), Real.const(name + '_y') ];
+        return locations[name];
+    }
+
+    for(let line of split) {
+        let match;
+        if((match = line.match(/([A-Z]+) is at (\d+),(\d+)/))) {
+            let [ x, y ] = get(match[1]);
+            solver.add(x.eq(Number(match[2])));
+            solver.add(y.eq(Number(match[3])));
+        } else if((match = line.match(/([A-Z]+) is ([+-]\d+),([+-]\d+) from ([A-Z]+)/))) {
+            let [ x, y ] = get(match[1]);
+            let [ fromX, fromY ] = get(match[4]);
+            solver.add(x.eq(fromX.add(Number(match[2]))));
+            solver.add(y.eq(fromY.add(Number(match[3]))));
+        } else if((match = line.match(/([A-Z]+) is between ([A-Z]+) and ([A-Z]+)/))) {
+            let [ x, y ] = get(match[1]);
+            let [ aX, aY ] = get(match[2]);
+            let [ bX, bY ] = get(match[3]);
+            solver.add(x.mul(2).eq(aX.add(bX)));
+            solver.add(y.mul(2).eq(aY.add(bY)));
+        }
+    }
+
+    await solver.check();
+    let model = solver.model();
+    let [ x, y ] = get('X');
+    console.log('Answer to Part 2:', [ Number(model.eval(x).toString()), Number(model.eval(y).toString()) ]);
+
+    em.PThread.terminateAllThreads();
 }
 
 module.exports = { part1, part2 };
