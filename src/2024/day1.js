@@ -1,38 +1,42 @@
 function part1(contents, split) {
-    let first = [];
-    let second = [];
-    for (let line of split) {
-        let lineSplit = line.split("   ");
-        first.push(parseInt(lineSplit[0]));
-        second.push(parseInt(lineSplit[1]));
+    let left = [];
+    let right = [];
+    for(let line of split) {
+        let [ l, r ] = line.split('   ');
+        left.push(Number(l));
+        right.push(Number(r));
     }
-    first.sort((a, b) => a - b);
-    second.sort((a, b) => a - b);
+    left = left.sort((a, b) => a-b);
+    right = right.sort((a, b) => a-b);
+
     let total = 0;
-    for (let i = 0; i < first.length; i++)
-        total += Math.abs(first[i] - second[i]);
-    console.log('Part 1:', total);
+    for(let i = 0; i < left.length; i++)
+        total += Math.abs(left[i]-right[i]);
+
+    console.log('Answer to Part 1:', total);
 }
 
 function part2(contents, split) {
-    let first = [];
-    let second = [];
-    for (let line of split) {
-        let lineSplit = line.split("   ");
-        first.push(parseInt(lineSplit[0]));
-        second.push(parseInt(lineSplit[1]));
+    let left = [];
+    let right = [];
+    for(let line of split) {
+        let [ l, r ] = line.split('   ');
+        left.push(Number(l));
+        right.push(Number(r));
+    }
+
+    let count = {};
+    for(let i = 0; i < right.length; i++) {
+        if(!count[right[i]]) count[right[i]] = 0;
+        count[right[i]]++;
     }
     let total = 0;
-    for (let i = 0; i < first.length; i++) {
-        let times = 0;
-        for (let j = 0; j < second.length; j++) {
-            if (first[i] === second[j]) {
-                times++;
-            }
-        }
-        total += first[i] * times;
+    for(let i = 0; i < left.length; i++) {
+        let num = left[i];
+        if(!count[num]) continue;
+        total += (num * count[num]);
     }
-    console.log('Part 2:', total);
+    console.log('Answer to Part 2:', total);
 }
 
 module.exports = { part1, part2 };
