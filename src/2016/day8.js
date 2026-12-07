@@ -48,20 +48,21 @@ function part1(contents, split) {
     console.log('Answer to part 1: ' + count);
     console.log('Answer to part 2: ');
     printGrid(grid);
+}
 
-    function printGrid(grid) {
-        for (let y = 0; y < 6; y++) {
-            let line = '';
-            for (let x = 0; x < 50; x++) {
-                line += grid[y][x] == 1 ? '#' : '.';
-            }
-            console.log(line);
+function printGrid(grid) {
+    for (let y = 0; y < 6; y++) {
+        let line = '';
+        for (let x = 0; x < 50; x++) {
+            line += grid[y][x] == 1 ? '#' : '.';
         }
+        console.log(line);
     }
+}
 
 
-    function part2(contents, split) {
+function part2(contents, split) {
 
-    }
+}
 
-    module.exports = { part1, part2 };
+module.exports = { part1, part2 };
